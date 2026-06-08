@@ -237,9 +237,9 @@
   }
 
   .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
-    border-color: var(--text);
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
   }
 
   @keyframes fadeUp {
@@ -411,12 +411,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">Hobby<span>Hub</span></div>
-  <ul class="nav-links">
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Explore</a></li>
-    <li><a href="#">Categories</a></li>
-    <li><a href="#">About</a></li>
-  </ul>
+  <ul class="nav-links"></ul>
   <div class="nav-search" style="cursor:default; padding:0;">
     <input id="searchInput" type="text" placeholder="🔍 Search hobbies..." oninput="searchCards(this.value)"
       style="background:var(--bg);border:1.5px solid var(--border);border-radius:99px;padding:7px 16px;font-size:0.85rem;font-family:'DM Sans',sans-serif;outline:none;width:200px;color:var(--text);">
