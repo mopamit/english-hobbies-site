@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HobbyHub – Find Your Next Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --card: #ffffff;
+    --accent: #e8522a;
+    --accent2: #2a7ae8;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e0dbd3;
+    --tag-bg: #f0ece6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    border-bottom: 2px solid var(--text);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--text);
+    color: #fff;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #f0c040;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    position: relative;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f0c040;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+  /* FILTER BAR */
+  .filter-bar {
+    background: #fff;
+    border-bottom: 1.5px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 0.4rem;
+  }
+
+  .filter-btn {
+    background: var(--tag-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  /* MAIN GRID */
+  .main {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .section-count {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    border-color: var(--text);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background: var(--tag-bg);
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background: linear-gradient(135deg, var(--tag-bg), #e8e0d5);
+  }
+
+  .card-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+  }
+
+  .card-category {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-footer {
+    padding: 0.8rem 1.4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-tag {
+    background: var(--tag-bg);
+    border-radius: 99px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .card-arrow {
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* FEATURED (first card) */
+  .card.featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .card.featured .card-img,
+  .card.featured .card-img-placeholder {
+    height: 100%;
+    min-height: 220px;
+  }
+
+  .card.featured .card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 768px) {
+    .card.featured {
+      grid-column: span 1;
+      display: block;
+    }
+    nav .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* NEWSLETTER BANNER */
+  .banner {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    margin: 3rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .banner p { font-size: 0.95rem; opacity: 0.85; }
+
+  .banner-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .banner-input {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    min-width: 220px;
+  }
+
+  .banner-btn {
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    margin-top: 4rem;
+  }
+
+  footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hobby<span>Hub</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Explore</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-search" style="cursor:default; padding:0;">
+    <input id="searchInput" type="text" placeholder="🔍 Search hobbies..." oninput="searchCards(this.value)"
+      style="background:var(--bg);border:1.5px solid var(--border);border-radius:99px;padding:7px 16px;font-size:0.85rem;font-family:'DM Sans',sans-serif;outline:none;width:200px;color:var(--text);">
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✨ Updated for 2025</div>
+  <h1>Find Your<br><em>Next Adventure</em></h1>
+  <p>Discover amazing hobbies that match your personality. From creative arts to outdoor adventures — something for everyone.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50</div><div class="stat-label">Hobbies</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fun Guaranteed</div></div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="filterCards('all', this)">All (50)</button>
+  <button class="filter-btn" onclick="filterCards('outdoor', this)">🌿 Outdoor</button>
+  <button class="filter-btn" onclick="filterCards('creative', this)">🎨 Creative</button>
+  <button class="filter-btn" onclick="filterCards('music', this)">🎵 Music</button>
+  <button class="filter-btn" onclick="filterCards('tech', this)">💻 Tech</button>
+  <button class="filter-btn" onclick="filterCards('sport', this)">⚽ Sport</button>
+  <button class="filter-btn" onclick="filterCards('mindful', this)">🧘 Mindful</button>
+  <button class="filter-btn" onclick="filterCards('social', this)">🃏 Social</button>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="section-header">
+    <h2 class="section-title">All Hobbies</h2>
+    <span class="section-count" id="count">Showing 50 hobbies</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <!-- BANNER -->
+  <div class="banner">
+    <div>
+      <h2>Never run out of ideas!</h2>
+      <p>Get weekly hobby inspiration delivered straight to your inbox.</p>
+    </div>
+    <div class="banner-form">
+      <input class="banner-input" type="email" placeholder="your@email.com">
+      <button class="banner-btn">Subscribe Free</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>HobbyHub</strong> — Find Your Next Adventure &nbsp;|&nbsp; 50 hobbies &nbsp;|&nbsp; © 2025 HobbyHub Magazine
+</footer>
+
+<script>
+const hobbies = [
+  { name: "Photography", desc: "Would you like to take beautiful photos of your friends, animals, or nature? Grab your phone or camera and try it today!", category: "creative", tag: "Creative", emoji: "📷", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80&auto=format&fit=crop" },
+  { name: "Cooking", desc: "Do you want to make delicious meals in the kitchen? Put on an apron and cook something tasty for your family tonight!", category: "social", tag: "Social", emoji: "🍳", img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&auto=format&fit=crop" },
+  { name: "Blogging", desc: "Do you love to write stories? Start your own webpage today and share your interesting thoughts with the world!", category: "tech", tag: "Tech", emoji: "✍️", img: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&q=80&auto=format&fit=crop" },
+  { name: "Drawing", desc: "Would you like to create your own amazing pictures? Pick up a pencil or marker and start sketching right now!", category: "creative", tag: "Creative", emoji: "✏️", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80&auto=format&fit=crop" },
+  { name: "Gardening", desc: "Do you want to watch beautiful flowers or fresh vegetables grow? Plant a small seed in a pot and take care of it!", category: "outdoor", tag: "Outdoor", emoji: "🌱", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80&auto=format&fit=crop" },
+  { name: "Cycling", desc: "Would you like to feel the wind in your hair? Hop on a bicycle and explore a park or street near your house!", category: "sport", tag: "Sport", emoji: "🚴", img: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=600&q=80&auto=format&fit=crop" },
+  { name: "Reading", desc: "Do you want to travel to magical worlds? Open a great book or comic today and start a wonderful new adventure!", category: "mindful", tag: "Mindful", emoji: "📚", img: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80&auto=format&fit=crop" },
+  { name: "Hiking", desc: "Do you love being outside in nature? Put on your walking shoes and discover a beautiful forest or mountain path!", category: "outdoor", tag: "Outdoor", emoji: "🥾", img: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80&auto=format&fit=crop" },
+  { name: "Gaming", desc: "Ready for a fun challenge? Turn on your computer, television, or phone and try an exciting video game today!", category: "tech", tag: "Tech", emoji: "🎮", img: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600&q=80&auto=format&fit=crop" },
+  { name: "Baking", desc: "Do you love the smell of sweet cakes, cookies, or warm bread? Turn on the oven and bake a delicious treat!", category: "social", tag: "Social", emoji: "🧁", img: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80&auto=format&fit=crop" },
+  { name: "Dancing", desc: "Want to feel happy and energetic? Put on your favorite music and start moving your body to the rhythm!", category: "music", tag: "Music", emoji: "💃", img: "https://images.unsplash.com/photo-1502519144081-acca18599776?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Singing", desc: "Do you love music and melodies? Warm up your voice, find your favorite song, and sing out loud today!", category: "music", tag: "Music", emoji: "🎤", img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Painting", desc: "Would you like to play with bright colors? Grab a brush, get some canvas, and paint a beautiful picture!", category: "creative", tag: "Creative", emoji: "🎨", img: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&q=80&auto=format&fit=crop" },
+  { name: "Running", desc: "Want to stay fit, strong, and fast? Tie your sneakers and go for an energetic run around your neighborhood!", category: "sport", tag: "Sport", emoji: "🏃", img: "https://images.unsplash.com/photo-1530143311094-34d807799e8f?w=600&q=80&auto=format&fit=crop" },
+  { name: "Swimming", desc: "Do you want to cool down and get a great workout? Jump into a local pool or the sea and start splashing!", category: "sport", tag: "Sport", emoji: "🏊", img: "https://images.unsplash.com/photo-1622629797619-c100e3e67e2e?q=80&w=1931&auto=format&fit=crop" },
+  { name: "Skateboarding", desc: "Ready to learn some cool balance? Get a board with wheels and practice skating down the street!", category: "sport", tag: "Sport", emoji: "🛹", img: "https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=600&q=80&auto=format&fit=crop" },
+  { name: "Chess", desc: "Do you like quiet games that make you think? Challenge a friend to a match and try to capture their king!", category: "social", tag: "Social", emoji: "♟️", img: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&q=80&auto=format&fit=crop" },
+  { name: "Knitting", desc: "Want to make your own warm clothes? Grab some long needles and colorful wool to knit a cozy winter scarf!", category: "creative", tag: "Creative", emoji: "🧶", img: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?q=80&w=1548&auto=format&fit=crop" },
+  { name: "Origami", desc: "Can you transform a simple piece of paper? Learn how to fold paper into beautiful birds, flowers, or stars!", category: "creative", tag: "Creative", emoji: "🦢", img: "https://images.unsplash.com/photo-1563260797-cb5cd70254c8?q=80&w=1738&auto=format&fit=crop" },
+  { name: "Camping", desc: "Do you want to sleep under the stars? Pack a tent, go outside into nature, and spend a fun night in the wild!", category: "outdoor", tag: "Outdoor", emoji: "⛺", img: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80&auto=format&fit=crop" },
+  { name: "Astronomy", desc: "Are you curious about the night sky? Look up at the stars, the moon, and the planets with a telescope tonight!", category: "outdoor", tag: "Outdoor", emoji: "🔭", img: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80&auto=format&fit=crop" },
+  { name: "Coding", desc: "Do you want to build your own technology? Learn how to write computer instructions and create a game or website!", category: "tech", tag: "Tech", emoji: "💻", img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=600&q=80&auto=format&fit=crop" },
+  { name: "Journaling", desc: "Want a special place for your thoughts? Get a beautiful notebook and start writing down your daily plans and feelings!", category: "mindful", tag: "Mindful", emoji: "📓", img: "https://plus.unsplash.com/premium_photo-1684444605542-93725082d214?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Yoga", desc: "Do you need to relax and stretch your body? Take a deep breath, sit on a mat, and try some peaceful poses!", category: "mindful", tag: "Mindful", emoji: "🧘", img: "https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Volunteering", desc: "Would you like to help people or animals in need? Give some of your free time to a local charity today!", category: "social", tag: "Social", emoji: "🤝", img: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80&auto=format&fit=crop" },
+  { name: "Birdwatching", desc: "Want to discover wild animals near you? Take a walk outside, look at the trees, and find beautiful birds!", category: "outdoor", tag: "Outdoor", emoji: "🦜", img: "https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80&auto=format&fit=crop" },
+  { name: "Podcasting", desc: "Do you have a lot of great things to say? Speak into a microphone and share your audio stories online!", category: "tech", tag: "Tech", emoji: "🎙️", img: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&q=80&auto=format&fit=crop" },
+  { name: "Calligraphy", desc: "Would you like to write with elegant handwriting? Grab a special pen and learn to draw beautiful letters!", category: "creative", tag: "Creative", emoji: "🖋️", img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1546&auto=format&fit=crop" },
+  { name: "Acting", desc: "Do you want to become a different character? Join a school play or theater group and step onto the stage!", category: "social", tag: "Social", emoji: "🎭", img: "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&q=80&auto=format&fit=crop" },
+  { name: "Sculpting", desc: "Do you like working with your hands? Take some soft clay or wood and shape it into a unique piece of art!", category: "creative", tag: "Creative", emoji: "🗿", img: "https://images.unsplash.com/photo-1447758902204-48010b87c24d?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Fishing", desc: "Want to spend a quiet day by the water? Take a long pole to a nearby river or lake and try to catch a fish!", category: "outdoor", tag: "Outdoor", emoji: "🎣", img: "https://images.unsplash.com/photo-1505850557988-b858c0aec076?q=80&w=1744&auto=format&fit=crop" },
+  { name: "Sewing", desc: "Would you like to fix or design your own clothes? Grab a needle and colorful thread and start making something new!", category: "creative", tag: "Creative", emoji: "🧵", img: "https://images.unsplash.com/photo-1457972657980-4c9fddebec8d?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Jewelry Making", desc: "Want to wear your own custom style? Collect some beads and string to make unique rings and bracelets!", category: "creative", tag: "Creative", emoji: "💍", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80&auto=format&fit=crop" },
+  { name: "Magic Tricks", desc: "Do you want to surprise your friends? Learn a clever card or hand trick and entertain everyone at school!", category: "social", tag: "Social", emoji: "🪄", img: "https://images.unsplash.com/photo-1622466565619-abbf557817a9?q=80&w=1558&auto=format&fit=crop" },
+  { name: "Scrapbooking", desc: "Want to save your favorite memories? Paste your photos, tickets, and letters into a beautiful memory book!", category: "creative", tag: "Creative", emoji: "📸", img: "https://images.unsplash.com/photo-1516783154360-123b392d0833?q=80&w=1932&auto=format&fit=crop" },
+  { name: "Pottery", desc: "Ready to make your own cups and bowls? Place some wet clay on a spinning wheel and shape it with your hands!", category: "creative", tag: "Creative", emoji: "🏺", img: "https://plus.unsplash.com/premium_photo-1661380954234-13d98a83577c?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Bonsai", desc: "Do you like small, cute plants? Get a tiny tree in a little pot and learn how to cut and care for it!", category: "outdoor", tag: "Outdoor", emoji: "🌳", img: "https://images.unsplash.com/photo-1599598177991-ec67b5c37318?q=80&w=1325&auto=format&fit=crop" },
+  { name: "Graphic Design", desc: "Want to create digital art? Open a computer program and start drawing cool logos and posters!", category: "tech", tag: "Tech", emoji: "🖥️", img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80&auto=format&fit=crop" },
+  { name: "Languages", desc: "Do you want to make friends from other countries? Start studying a new language and practice speaking it today!", category: "social", tag: "Social", emoji: "🌍", img: "https://plus.unsplash.com/premium_photo-1666739032615-ecbd14dfb543?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Puzzles", desc: "Do you like solving visual mysteries? Put hundreds of small pieces together to complete a giant, beautiful picture!", category: "mindful", tag: "Mindful", emoji: "🧩", img: "https://images.unsplash.com/photo-1588591795084-1770cb3be374?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Card Games", desc: "Want to have fun with your family? Get a deck of cards and learn an exciting new game tonight!", category: "social", tag: "Social", emoji: "🃏", img: "https://images.unsplash.com/photo-1632501641765-e568d28b0015?q=80&w=1548&auto=format&fit=crop" },
+  { name: "Comic Collecting", desc: "Do you love superhero stories? Start buying, reading, and saving your favorite comic books today!", category: "social", tag: "Social", emoji: "💥", img: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=600&q=80&auto=format&fit=crop" },
+  { name: "Guitar", desc: "Would you like to play beautiful songs? Pick up a guitar, press the strings, and make some wonderful music!", category: "music", tag: "Music", emoji: "🎸", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80&auto=format&fit=crop" },
+  { name: "Model Building", desc: "Do you like tiny objects? Glue small plastic pieces together to build your own miniature cars, ships, or planes!", category: "creative", tag: "Creative", emoji: "✈️", img: "https://images.unsplash.com/photo-1630500686290-d70db59b5ab9?q=80&w=1748&auto=format&fit=crop" },
+  { name: "Upcycling", desc: "Want to help the planet? Take old, broken things from your house and transform them into useful new items!", category: "outdoor", tag: "Outdoor", emoji: "♻️", img: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&q=80&auto=format&fit=crop" },
+  { name: "Filmmaking", desc: "Do you want to direct a movie? Use your phone camera to record video clips and edit them into a short film!", category: "tech", tag: "Tech", emoji: "🎬", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1718&auto=format&fit=crop" },
+  { name: "Geocaching", desc: "Ready for a real-world treasure hunt? Use a phone app to search for hidden items hidden around your city!", category: "outdoor", tag: "Outdoor", emoji: "🗺️", img: "https://images.unsplash.com/photo-1768494230648-40d3b89f2594?q=80&w=627&auto=format&fit=crop" },
+  { name: "Juice Making", desc: "Want a healthy and delicious drink? Mix your favorite fresh fruits and vegetables together in a blender!", category: "social", tag: "Social", emoji: "🥤", img: "https://images.unsplash.com/photo-1553701616-898e1748c780?q=80&w=1740&auto=format&fit=crop" },
+  { name: "Soap Making", desc: "Do you love nice smells? Mix special oils and sweet scents together to create your own colorful soap bars!", category: "creative", tag: "Creative", emoji: "🧼", img: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=600&q=80&auto=format&fit=crop" },
+  { name: "Meditation", desc: "Do you want a quiet, peaceful mind? Sit down comfortably, close your eyes, and relax for a few minutes!", category: "mindful", tag: "Mindful", emoji: "🕯️", img: "https://images.unsplash.com/photo-1559595500-e15296bdbb48?q=80&w=1931&auto=format&fit=crop" }
+];
+
+function buildCard(h, index) {
+  const delay = (index % 12) * 0.05;
+  const imgHTML = h.img
+    ? `<img class="card-img" src="${h.img}" alt="${h.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    + `<div class="card-img-placeholder" style="display:none">${h.emoji}</div>`
+    : `<div class="card-img-placeholder">${h.emoji}</div>`;
+
+  return `
+    <div class="card" data-cat="${h.category}" style="animation-delay:${delay}s">
+      ${imgHTML}
+      <div class="card-body">
+        <div class="card-category">${h.tag}</div>
+        <div class="card-title">${h.emoji} ${h.name}</div>
+        <div class="card-desc">${h.desc}</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-tag">#${h.name.toLowerCase().replace(' ','')}</span>
+      </div>
+    </div>`;
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.map((h, i) => buildCard(h, i)).join('');
+  document.getElementById('count').textContent = `Showing ${list.length} hobbies`;
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all' ? hobbies : hobbies.filter(h => h.category === cat);
+  renderGrid(filtered);
+}
+
+function searchCards(query) {
+  const q = query.toLowerCase().trim();
+  // reset filter buttons
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  const filtered = q === '' ? hobbies : hobbies.filter(h => h.name.toLowerCase().includes(q) || h.desc.toLowerCase().includes(q));
+  renderGrid(filtered);
+}
+
+renderGrid(hobbies);
+</script>
+</body>
+</html>
